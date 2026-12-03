@@ -310,7 +310,7 @@ async function ingestJsonData(recordsInput: any[], options: JsonIngestOptions = 
                   WHERE id IN (${idList})
                   AND geom IS NULL
                   AND locn_geometry IS NOT NULL
-                  AND trim(locn_geometry) != ''
+                  AND ltrim(locn_geometry) LIKE '{%'
                 `);
             } catch (e) {
                 console.warn("Failed to populate geom from locn_geometry in bulk import", e);
